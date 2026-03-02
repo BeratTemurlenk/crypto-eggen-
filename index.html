@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crypto van Eggen - Premium Analytics</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-dot" aria-hidden="true"></div>
+          <div>
+            <h1>Crypto van Eggen</h1>
+            <p>Premium crypto analytics dashboard</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <p class="status-chip" id="statusChip">Live data</p>
+          <button id="refreshBtn" class="btn-ghost" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Coin Informatie</h2>
+        </div>
+        <div class="coins-grid" id="coinsGrid">
+          <article class="coin-card skeleton-card"></article>
+          <article class="coin-card skeleton-card"></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Grafieken</h2>
+          <p class="section-hint">Klik op een datapunt om een prijs-moment te selecteren</p>
+        </div>
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-head">
+              <div class="chart-title-wrap">
+                <h3>Bitcoin (BTC)</h3>
+                <p>Per uur (laatste 24 uur)</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="btcChart"></canvas>
+            </div>
+          </article>
+          <article class="chart-card">
+            <div class="chart-head">
+              <div class="chart-title-wrap">
+                <h3>Ethereum (ETH)</h3>
+                <p>Per uur (laatste 24 uur)</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="ethChart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Saved Price Comparisons</h2>
+          <p class="section-hint">Selecteer 2 momenten per coin om automatisch het verschil te berekenen</p>
+        </div>
+
+        <div class="moments-panel" id="momentsPanel">
+          <div class="moments-coins">
+            <div class="moments-coin-group" id="momentsBtcGroup">
+              <h4>Bitcoin (BTC) momenten</h4>
+              <div class="moments-list" id="momentsBtcList">
+                <p class="empty-msg">Nog geen momenten opgeslagen.</p>
+              </div>
+            </div>
+            <div class="moments-coin-group" id="momentsEthGroup">
+              <h4>Ethereum (ETH) momenten</h4>
+              <div class="moments-list" id="momentsEthList">
+                <p class="empty-msg">Nog geen momenten opgeslagen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-table-wrap" id="comparisonTableWrap">
+          <div class="empty-state" id="comparisonEmpty">
+            <p>Nog geen vergelijkingen. Sla minstens 2 momenten per coin op en selecteer welke je wilt vergelijken.</p>
+          </div>
+          <table class="comparison-table" id="comparisonTable">
+            <thead>
+              <tr>
+                <th>Coin</th>
+                <th>Moment 1</th>
+                <th>Moment 2</th>
+                <th>Verschil ($)</th>
+                <th>Verschil (%)</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="status-line" id="statusText">Data laden...</p>
+
+      <footer class="footnote">
+        Professionele crypto analytics met live data en prijs-vergelijking.
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
